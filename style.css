@@ -1,0 +1,453 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #e99caf;
+    --dark-pink: #bd7188;
+    --light-pink: #fff0f4;
+    --cream: #fffaf8;
+    --text: #79515e;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light-pink);
+}
+
+/* BACKGROUND */
+
+.presentation {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 15% 20%, #ffe1e9, transparent 45%),
+        radial-gradient(circle at 85% 85%, #f7dce5, transparent 45%),
+        linear-gradient(135deg, #fff0f4, #fff8f5, #fce7ed);
+}
+
+/* SLIDE */
+
+.slide {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px 25px 65px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(40px) scale(0.98);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease,
+        visibility 0.7s ease;
+
+    pointer-events: none;
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0) scale(1);
+    z-index: 2;
+    pointer-events: auto;
+}
+
+/* CONTENT CARD */
+
+.content {
+    width: 100%;
+    max-width: 650px;
+    min-height: 60%;
+
+    padding: 45px 38px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background: rgba(255, 250, 248, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 25px;
+
+    box-shadow: 0 15px 50px rgba(189, 113, 136, 0.10);
+}
+
+/* EYEBROW */
+
+.eyebrow {
+    color: var(--dark-pink);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3.5px;
+    margin-bottom: 25px;
+}
+
+/* SUBTITLE */
+
+.subtitle {
+    font-family: 'Playfair Display', serif;
+    color: var(--text);
+    font-size: clamp(25px, 4.5vw, 34px);
+    line-height: 1.5;
+    font-weight: 400;
+    text-align: center;
+}
+
+/* MESSAGE */
+
+.message {
+    margin-top: 20px;
+    max-width: 510px;
+
+    color: var(--text);
+    font-size: clamp(15px, 2.5vw, 18px);
+    font-weight: 400;
+    line-height: 1.9;
+    text-align: center;
+}
+
+/* HEART */
+
+.heart {
+    display: block;
+    margin-top: 25px;
+    color: var(--dark-pink);
+    font-size: 28px;
+}
+
+/* MUSIC */
+
+.music-intro {
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+.music-button {
+    width: 72px;
+    height: 72px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+    background: #f8dce5;
+    color: var(--dark-pink);
+
+    font-size: 24px;
+    cursor: pointer;
+
+    box-shadow: 0 8px 25px rgba(189, 113, 136, 0.15);
+
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.music-button:hover {
+    transform: scale(1.08);
+    background: #f4cbd9;
+}
+
+.music-button:active {
+    transform: scale(0.92);
+}
+
+.music-caption {
+    margin-top: 18px;
+    color: var(--dark-pink);
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-style: italic;
+    letter-spacing: 0.5px;
+}
+
+/* I MISS YOU - JUDUL BESAR */
+
+.miss-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-pink);
+    font-size: clamp(38px, 7vw, 58px);
+    font-weight: 500;
+    letter-spacing: 3px;
+    line-height: 1.3;
+}
+
+/* I MISS YOU SO BAD */
+
+.big-text {
+    color: var(--dark-pink);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(29px, 6vw, 48px);
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+/* PHOTO */
+
+.name-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-pink);
+    font-size: clamp(25px, 5vw, 42px);
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.photo-frame {
+    width: min(75%, 270px);
+    height: 270px;
+    padding: 10px;
+
+    background: white;
+    border-radius: 5px;
+
+    box-shadow: 0 10px 30px rgba(121, 81, 94, 0.15);
+    transform: rotate(-2deg);
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.everything {
+    font-family: 'Playfair Display', serif;
+    color: var(--text);
+    font-size: 18px;
+    font-style: italic;
+    margin-top: 22px;
+    letter-spacing: 2px;
+}
+
+/* FINAL */
+
+.final-text {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-pink);
+    font-size: clamp(34px, 7vw, 50px);
+    font-weight: 400;
+    font-style: italic;
+}
+
+.final-subtext {
+    margin-top: 18px;
+    color: var(--text);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.7;
+    opacity: 0.85;
+}
+
+/* NAVIGATION */
+
+.nav-button {
+    position: absolute;
+    bottom: 20px;
+    z-index: 10;
+
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(189, 113, 136, 0.2);
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--dark-pink);
+
+    font-size: 28px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    background: white;
+    transform: scale(1.08);
+}
+
+.prev {
+    left: 22px;
+}
+
+.next {
+    right: 22px;
+}
+
+.nav-button:disabled {
+    opacity: 0.2;
+    cursor: default;
+    transform: none;
+}
+
+.music-button:focus-visible,
+.nav-button:focus-visible {
+    outline: 2px solid var(--dark-pink);
+    outline-offset: 4px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .slide {
+        padding: 18px 18px 65px;
+    }
+
+    .content {
+        width: 100%;
+        min-height: 58%;
+        padding: 35px 23px;
+        border-radius: 22px;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        letter-spacing: 2.5px;
+        margin-bottom: 22px;
+    }
+
+    .subtitle {
+        font-size: 25px;
+        line-height: 1.5;
+    }
+
+    .message {
+        font-size: 15px;
+        line-height: 1.85;
+        margin-top: 17px;
+    }
+
+    .music-intro {
+        margin-bottom: 28px;
+    }
+
+    .music-button {
+        width: 66px;
+        height: 66px;
+    }
+
+    .music-caption {
+        font-size: 13px;
+        margin-top: 17px;
+    }
+
+    .miss-title {
+        font-size: 40px;
+        letter-spacing: 2px;
+    }
+
+    .big-text {
+        font-size: 30px;
+    }
+
+    .name-title {
+        font-size: 24px;
+    }
+
+    .photo-frame {
+        width: min(75%, 230px);
+        height: 230px;
+    }
+
+    .everything {
+        font-size: 16px;
+    }
+
+    .final-text {
+        font-size: 34px;
+    }
+
+    .final-subtext {
+        font-size: 14px;
+    }
+
+    .nav-button {
+        width: 40px;
+        height: 40px;
+        bottom: 12px;
+    }
+
+    .prev {
+        left: 15px;
+    }
+
+    .next {
+        right: 15px;
+    }
+}
+
+/* SHORT SCREEN */
+
+@media (max-height: 650px) {
+    .content {
+        min-height: 75%;
+        padding: 22px;
+    }
+
+    .eyebrow {
+        margin-bottom: 15px;
+    }
+
+    .subtitle {
+        font-size: 24px;
+    }
+
+    .message {
+        font-size: 14px;
+        line-height: 1.65;
+        margin-top: 12px;
+    }
+
+    .miss-title {
+        font-size: 40px;
+    }
+
+    .photo-frame {
+        width: 165px;
+        height: 165px;
+    }
+
+    .everything {
+        margin-top: 12px;
+    }
+
+    .heart {
+        margin-top: 12px;
+    }
+
+    .music-intro {
+        margin-bottom: 18px;
+    }
+
+    .music-caption {
+        margin-top: 10px;
+    }
+}
